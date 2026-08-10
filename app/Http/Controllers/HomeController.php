@@ -8,6 +8,7 @@ use App\Models\ContactInfo;
 use App\Models\Product;
 use App\Models\Slider;
 use App\Models\Subcategory;
+use App\Models\HomeVideo;
 use Inertia\Inertia;
 
 class HomeController extends Controller
@@ -21,9 +22,10 @@ class HomeController extends Controller
             ->with(['subcategories' => fn($q) => $q->where('is_active', true)->orderBy('order')])
             ->orderBy('order')
             ->get(),
-            'relevantProducts' => Product::where('is_active', true)->latest()->take(50)->get(),
+            'relevantProducts' => Product::where('is_active', true)->inRandomOrder()->take(50)->get(),
             'about' => \App\Models\AboutInfo::first(),
             'contact' => ContactInfo::first(),
+            'homeVideo' => HomeVideo::first(),
         ]);
     }
 

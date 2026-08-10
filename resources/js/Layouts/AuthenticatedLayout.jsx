@@ -80,6 +80,12 @@ export default function AuthenticatedLayout({ header, children }) {
                                     SEO
                                 </NavLink>
                                 <NavLink
+                                    href={route('admin.home_video.edit')}
+                                    active={route().current('admin.home_video.edit')}
+                                >
+                                    Video Inicio
+                                </NavLink>
+                                <NavLink
                                     href={route('admin.users.index')}
                                     active={route().current('admin.users.index')}
                                 >
@@ -236,6 +242,12 @@ export default function AuthenticatedLayout({ header, children }) {
                             active={route().current('admin.seo.edit')}
                         >
                             SEO
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route('admin.home_video.edit')}
+                            active={route().current('admin.home_video.edit')}
+                        >
+                            Video Inicio
                         </ResponsiveNavLink>
                         <ResponsiveNavLink
                             href={route('admin.users.index')}

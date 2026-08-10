@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\PresentationController;
 use App\Http\Controllers\Admin\SeoController;
+use App\Http\Controllers\Admin\HomeVideoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -70,6 +71,10 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     // SEO Settings
     Route::get('/seo', [SeoController::class, 'edit'])->name('seo.edit');
     Route::post('/seo', [SeoController::class, 'update'])->name('seo.update');
+
+    // Home Video Section
+    Route::get('/home-video', [HomeVideoController::class, 'edit'])->name('home_video.edit');
+    Route::post('/home-video', [HomeVideoController::class, 'update'])->name('home_video.update');
 
     // Users
     Route::get('/usuarios', [UserController::class , 'index'])->name('users.index');

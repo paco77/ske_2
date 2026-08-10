@@ -6,8 +6,9 @@ import RelevantProducts from '@/Components/RelevantProducts';
 import CategoriesSection from '@/Components/CategoriesSection';
 import AboutSection from '@/Components/AboutSection';
 import ContactSection from '@/Components/ContactSection';
+import HomeVideoSection from '@/Components/HomeVideoSection';
 
-export default function Home({ sliders, brands, categories, relevantProducts, about, contact }) {
+export default function Home({ sliders, brands, categories, relevantProducts, homeVideo, about, contact }) {
     return (
         <div className="min-h-screen bg-gray-50 font-sans antialiased text-gray-900 scroll-smooth">
             <Head title="SKE Component | Componentes Electrónicos Industriales en México" />
@@ -20,6 +21,8 @@ export default function Home({ sliders, brands, categories, relevantProducts, ab
                 <BrandCarousel brands={brands} />
 
                 <RelevantProducts products={relevantProducts} />
+
+                <HomeVideoSection video={homeVideo} />
 
                 <CategoriesSection categories={categories} />
 
