@@ -37,7 +37,7 @@ class HandleInertiaRequests extends Middleware
             'storage_url' => asset('storage') . '/',
             'app_logo' => \App\Models\AboutInfo::first()?->logo,
             'global_brands' => \App\Models\Brand::where('is_active', true)->orderBy('order')->get(['id', 'name']),
-            'global_categories' => \App\Models\Category::where('is_active', true)->orderBy('order')->get(['id', 'name']),
+            'global_categories' => \App\Models\Category::where('is_active', true)->orderBy('order')->get(['id', 'name', 'slug', 'image']),
             'global_products' => \App\Models\Product::with(['brand'])->where('is_active', true)->get(['id', 'name', 'slug', 'description', 'image', 'images', 'brand_id', 'technical_sheet', 'serie']),
             'global_contact' => \App\Models\ContactInfo::first(),
             'flash' => [

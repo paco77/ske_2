@@ -55,6 +55,7 @@ export default function Index({ categories }) {
     const handleSubcategorySubmit = (e) => {
         e.preventDefault();
         subcategoryForm.post(route('admin.subcategories.store', selectedCatForSub.id), {
+            forceFormData: true,
             onSuccess: () => {
                 setIsAddingSub(false);
                 setSubImagePreview(null);
@@ -203,6 +204,9 @@ export default function Index({ categories }) {
                                             className="w-full rounded-xl border-gray-200 focus:ring-gray-900 focus:border-gray-900"
                                             required
                                         />
+                                        {subcategoryForm.errors.name && (
+                                            <p className="mt-1 text-xs text-red-600 font-semibold">{subcategoryForm.errors.name}</p>
+                                        )}
                                     </div>
                                     <div>
                                         <label className="block text-sm font-bold text-gray-700 mb-2">Imagen</label>
@@ -226,6 +230,9 @@ export default function Index({ categories }) {
                                                 className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100"
                                             />
                                         </div>
+                                        {subcategoryForm.errors.image && (
+                                            <p className="mt-1 text-xs text-red-600 font-semibold">{subcategoryForm.errors.image}</p>
+                                        )}
                                     </div>
                                     <div className="col-span-1 md:col-span-2">
                                         <label className="block text-sm font-bold text-gray-700 mb-2">Keywords SEO (separadas por coma)</label>
@@ -236,6 +243,9 @@ export default function Index({ categories }) {
                                             placeholder=""
                                             className="w-full rounded-xl border-gray-200 focus:ring-gray-900 focus:border-gray-900"
                                         />
+                                        {subcategoryForm.errors.seo_keywords && (
+                                            <p className="mt-1 text-xs text-red-600 font-semibold">{subcategoryForm.errors.seo_keywords}</p>
+                                        )}
                                     </div>
                                 </div>
                                 <div className="mt-8 flex justify-end space-x-4">

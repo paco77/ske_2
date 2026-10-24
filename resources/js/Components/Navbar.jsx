@@ -161,7 +161,7 @@ export default function Navbar() {
                                                         ) : (
                                                             <Link
                                                                 key={item.id}
-                                                                href={route(link.routeName, item.id)}
+                                                                href={route(link.routeName, item.slug || item.id)}
                                                                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors"
                                                             >
                                                                 {item.name}
@@ -267,7 +267,7 @@ export default function Navbar() {
                                                         ) : (
                                                             <Link
                                                                 key={item.id}
-                                                                href={route(link.routeName, item.id)}
+                                                                href={route(link.routeName, item.slug || item.id)}
                                                                 onClick={() => setMobileMenuOpen(false)}
                                                                 className="text-gray-600 hover:text-gray-900 text-sm py-1"
                                                             >

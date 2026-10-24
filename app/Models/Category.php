@@ -31,6 +31,15 @@ class Category extends Model
         'is_active' => 'boolean',
     ];
 
+    public function resolveRouteBinding($value, $field = null)
+    {
+        $field = $field ?? $this->getRouteKeyName();
+        return $this->where($field, $value)
+            ->orWhere('slug', $value)
+            ->orWhere('id', $value)
+            ->firstOrFail();
+    }
+
     public function subcategories(): HasMany
     {
         return $this->hasMany(Subcategory::class);

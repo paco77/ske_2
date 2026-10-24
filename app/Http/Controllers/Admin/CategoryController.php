@@ -88,19 +88,36 @@ class CategoryController extends Controller
     // Subcategory management
     public function storeSubcategory(Request $request, Category $category)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'seo_keywords' => 'nullable|string',
-            'image' => 'nullable|image|max:10240',
-            'order' => 'integer',
-            'is_active' => 'boolean',
+        \Illuminate\Support\Facades\Log::info('storeSubcategory request received', [
+            'category_id' => $category?->id,
+            'category_name' => $category?->name,
+            'data' => $request->except(['image']),
+            'has_image' => $request->hasFile('image'),
         ]);
+
+        try {
+            $data = $request->validate([
+                'name' => 'required|string|max:255',
+                'seo_keywords' => 'nullable|string',
+                'image' => 'nullable|image|max:10240',
+                'order' => 'integer',
+                'is_active' => 'boolean',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \Illuminate\Support\Facades\Log::warning('storeSubcategory validation failed', [
+                'errors' => $e->errors(),
+            ]);
+            throw $e;
+        }
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->imageService->store($request->file('image'), 'subcategories', 600, 600);
         }
 
-        $category->subcategories()->create($data);
+        $created = $category->subcategories()->create($data);
+        \Illuminate\Support\Facades\Log::info('storeSubcategory created successfully', [
+            'subcategory_id' => $created->id,
+        ]);
 
         $this->updateSeoKeywords($request->input('seo_keywords'));
 
