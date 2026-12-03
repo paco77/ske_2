@@ -19,9 +19,11 @@ class ContactController extends Controller
     public function update(Request $request)
     {
         $data = $request->validate([
-            'whatsapp' => 'nullable|string|max:20',
+            'whatsapp' => 'nullable|string|max:30',
+            'whatsapp_2' => 'nullable|string|max:30',
             'email' => 'nullable|email|max:255',
             'phone' => 'nullable|string|max:30',
+            'phone_2' => 'nullable|string|max:30',
             'address' => 'nullable|string|max:500',
         ]);
 

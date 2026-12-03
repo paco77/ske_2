@@ -4,8 +4,10 @@ import { Head, useForm } from '@inertiajs/react';
 export default function Index({ contact }) {
     const { data, setData, post, processing, errors, recentlySuccessful } = useForm({
         whatsapp: contact?.whatsapp || '',
+        whatsapp_2: contact?.whatsapp_2 || '',
         email: contact?.email || '',
         phone: contact?.phone || '',
+        phone_2: contact?.phone_2 || '',
         address: contact?.address || '',
     });
 
@@ -31,27 +33,56 @@ export default function Index({ contact }) {
                             <h3 className="text-lg font-black text-gray-900 mb-6">Detalles de Contacto Público</h3>
 
                             <form onSubmit={handleSubmit} className="space-y-6">
-                                <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">WhatsApp (Solo números con código de país, ej: 524443751823)</label>
-                                    <input
-                                        type="text"
-                                        value={data.whatsapp}
-                                        onChange={(e) => setData('whatsapp', e.target.value)}
-                                        className="w-full rounded-xl border-gray-200 focus:ring-gray-800 focus:border-gray-800"
-                                        placeholder="524443751823"
-                                    />
-                                    {errors.whatsapp && <p className="mt-1 text-xs text-red-500">{errors.whatsapp}</p>}
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label className="block text-sm font-bold text-gray-700 mb-2">WhatsApp 1 (Con código de país, ej: 524443222167)</label>
+                                        <input
+                                            type="text"
+                                            value={data.whatsapp}
+                                            onChange={(e) => setData('whatsapp', e.target.value)}
+                                            className="w-full rounded-xl border-gray-200 focus:ring-gray-800 focus:border-gray-800"
+                                            placeholder="524443222167"
+                                        />
+                                        {errors.whatsapp && <p className="mt-1 text-xs text-red-500">{errors.whatsapp}</p>}
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-sm font-bold text-gray-700 mb-2">Teléfono 1 (Para mostrar)</label>
+                                        <input
+                                            type="text"
+                                            value={data.phone}
+                                            onChange={(e) => setData('phone', e.target.value)}
+                                            className="w-full rounded-xl border-gray-200 focus:ring-gray-800 focus:border-gray-800"
+                                            placeholder="+524443222167"
+                                        />
+                                        {errors.phone && <p className="mt-1 text-xs text-red-500">{errors.phone}</p>}
+                                    </div>
                                 </div>
 
-                                <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">Teléfono de Oficina (Para mostrar)</label>
-                                    <input
-                                        type="text"
-                                        value={data.phone}
-                                        onChange={(e) => setData('phone', e.target.value)}
-                                        className="w-full rounded-xl border-gray-200 focus:ring-gray-800 focus:border-gray-800"
-                                        placeholder="+52 4443751823"
-                                    />
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label className="block text-sm font-bold text-gray-700 mb-2">WhatsApp 2 (Con código de país, ej: 524443751823)</label>
+                                        <input
+                                            type="text"
+                                            value={data.whatsapp_2}
+                                            onChange={(e) => setData('whatsapp_2', e.target.value)}
+                                            className="w-full rounded-xl border-gray-200 focus:ring-gray-800 focus:border-gray-800"
+                                            placeholder="524443751823"
+                                        />
+                                        {errors.whatsapp_2 && <p className="mt-1 text-xs text-red-500">{errors.whatsapp_2}</p>}
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-sm font-bold text-gray-700 mb-2">Teléfono 2 (Para mostrar)</label>
+                                        <input
+                                            type="text"
+                                            value={data.phone_2}
+                                            onChange={(e) => setData('phone_2', e.target.value)}
+                                            className="w-full rounded-xl border-gray-200 focus:ring-gray-800 focus:border-gray-800"
+                                            placeholder="+524443751823"
+                                        />
+                                        {errors.phone_2 && <p className="mt-1 text-xs text-red-500">{errors.phone_2}</p>}
+                                    </div>
                                 </div>
 
                                 <div>

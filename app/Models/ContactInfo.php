@@ -8,5 +8,5 @@ class ContactInfo extends Model
 {
     protected $table = 'contact_info';
 
-    protected $fillable = ['whatsapp', 'email', 'phone', 'address'];
+    protected $fillable = ['whatsapp', 'whatsapp_2', 'email', 'phone', 'phone_2', 'address'];
 }

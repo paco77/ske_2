@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
+import { getWhatsappNumbers } from '@/Components/WhatsAppFloatingButton';
 
 export default function ContactSection({ contact }) {
     if (!contact) return null;
 
-    const whatsappUrl = `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`;
+    const whatsappNumbers = getWhatsappNumbers(contact);
 
     return (
         <section id="contacto" className="bg-gray-900 py-24 text-white">
@@ -36,28 +37,43 @@ export default function ContactSection({ contact }) {
                                     </div>
                                 </div>
 
-                                <div className="flex items-start">
-                                    <div className="flex-shrink-0 bg-black/20 p-4 rounded-xl">
-                                        <svg className="h-6 w-6 text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                                        </svg>
-                                    </div>
-                                    <div className="ml-5">
-                                        <h4 className="text-xl font-bold">WhatsApp</h4>
-                                        <p className="text-gray-400 mt-1">{contact.phone}</p>
-                                        <a
-                                            href={whatsappUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center mt-3 text-gray-900 font-bold hover:underline"
-                                        >
-                                            Chatear ahora
-                                            <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                {whatsappNumbers.length > 0 && (
+                                    <div className="flex items-start">
+                                        <div className="flex-shrink-0 bg-green-500/20 p-4 rounded-xl">
+                                            <svg className="h-6 w-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                                             </svg>
-                                        </a>
+                                        </div>
+                                        <div className="ml-5">
+                                            <h4 className="text-xl font-bold">WhatsApp</h4>
+                                            <div className="mt-2 space-y-3">
+                                                {whatsappNumbers.map((item, index) => (
+                                                    <div key={index} className="flex flex-col sm:flex-row sm:items-center sm:gap-4">
+                                                        <a
+                                                            href={`https://wa.me/${item.clean}`}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="text-gray-300 hover:text-white transition-colors"
+                                                        >
+                                                            {item.display}
+                                                        </a>
+                                                        <a
+                                                            href={`https://wa.me/${item.clean}`}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="inline-flex items-center text-green-400 font-bold hover:text-green-300 hover:underline text-sm"
+                                                        >
+                                                            Chatear ahora
+                                                            <svg className="ml-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                                            </svg>
+                                                        </a>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
+                                )}
 
                                 <div className="flex items-start">
                                     <div className="flex-shrink-0 bg-purple-600/20 p-4 rounded-xl">

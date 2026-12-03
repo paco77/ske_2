@@ -100,9 +100,11 @@ class DatabaseSeeder extends Seeder
 
         // Contact Info
         ContactInfo::create([
-            'whatsapp' => '524443751823',
+            'whatsapp' => '524443222167',
+            'whatsapp_2' => '524443751823',
             'email' => 'ventas@ske-componentes.com',
-            'phone' => '+524443751823',
+            'phone' => '+524443222167',
+            'phone_2' => '+524443751823',
             'address' => 'Av. Industrial #123, Col. Centro, Ciudad de México',
         ]);
 
