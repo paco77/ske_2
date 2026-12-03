@@ -89,11 +89,11 @@ export function WhatsAppQuoteButton({ contact, productName, size = 'md' }) {
                         transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                     >
-                        <div className="mt-3 rounded-2xl border border-gray-200 bg-gray-50 p-3 space-y-2">
+                        <div className="mt-3 w-full sm:max-w-sm rounded-2xl border border-gray-200 bg-gray-50 p-3.5 space-y-2.5">
                             <p className="px-1 text-xs font-bold uppercase tracking-wider text-gray-500">
                                 Selecciona un número para cotizar:
                             </p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div className="flex flex-col gap-2.5">
                                 {numbers.map((item, idx) => (
                                     <a
                                         key={idx}
@@ -101,15 +101,15 @@ export function WhatsAppQuoteButton({ contact, productName, size = 'md' }) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onClick={() => setIsOpen(false)}
-                                        className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-bold text-gray-800 shadow-sm transition-all hover:border-green-500 hover:bg-green-50 hover:text-green-700"
+                                        className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-bold text-gray-800 shadow-sm transition-all hover:border-green-500 hover:bg-green-50 hover:text-green-700"
                                     >
-                                        <span className="flex items-center gap-2.5">
-                                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500/15 text-green-600">
+                                        <span className="flex min-w-0 items-center gap-3">
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-500/15 text-green-600">
                                                 <WhatsAppSvg className="h-4 w-4" />
                                             </span>
-                                            <span>{item.display}</span>
+                                            <span className="truncate">{item.display}</span>
                                         </span>
-                                        <svg className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg className="h-4 w-4 shrink-0 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                         </svg>
                                     </a>
@@ -176,7 +176,7 @@ export default function WhatsAppFloatingButton({ contact }) {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 12, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute bottom-full right-0 mb-4 w-72 overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10"
+                        className="absolute bottom-full right-0 mb-4 w-80 sm:w-96 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10"
                     >
                         <div className="bg-gray-900 px-5 py-4 text-white">
                             <div className="flex items-center gap-2.5">
@@ -188,7 +188,7 @@ export default function WhatsAppFloatingButton({ contact }) {
                             </p>
                         </div>
 
-                        <div className="p-3 space-y-2">
+                        <div className="p-4 space-y-2.5">
                             {numbers.map((item, idx) => (
                                 <a
                                     key={idx}
@@ -196,23 +196,23 @@ export default function WhatsAppFloatingButton({ contact }) {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setIsOpen(false)}
-                                    className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 transition-all hover:border-green-500 hover:bg-green-50 group"
+                                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 transition-all hover:border-green-500 hover:bg-green-50 group"
                                 >
-                                    <div className="flex items-center gap-3">
-                                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green-500 text-white shadow-sm">
+                                    <div className="flex min-w-0 items-center gap-3">
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-500 text-white shadow-sm">
                                             <WhatsAppSvg className="h-5 w-5" />
                                         </span>
-                                        <div>
+                                        <div className="min-w-0">
                                             <span className="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 group-hover:text-green-600">
                                                 Opción {idx + 1}
                                             </span>
-                                            <span className="block text-sm font-bold text-gray-900">
+                                            <span className="block truncate text-sm sm:text-base font-bold text-gray-900">
                                                 {item.display}
                                             </span>
                                         </div>
                                     </div>
                                     <svg
-                                        className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-green-600"
+                                        className="h-4 w-4 shrink-0 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-green-600"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
